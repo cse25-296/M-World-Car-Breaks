@@ -4,7 +4,7 @@
 			phone: "+267 74 429 920",
 			whatsapp: "+267 74 429 920",
 			address: "Mogoditshane Block 5, Gaborone, Botswana",
-			hours: "08:30 - 17:30 Mon-Sun"
+			hours: "08:30 - 17:30 Monday-Sunday"
 		};
 
 		// Mazda Demio listings and prices.
@@ -37,7 +37,7 @@
 			{ category: "Alternator", title: "Alternator", price: 600, description: "Alternator for this model.", image: "img/Alternator.png" },
 			{ category: "Crank sensor", title: "Crank Sensor", price: 200, description: "Crank sensor for this model.", image: "img/crank sensor.png" },
 			{ category: "ABS sensor", title: "ABS Sensor", price: 150, description: "Price is per sensor.", image: "img/ABS sensor.png" },
-			{ category: "Creddle", title: "Creddle", price: 700, description: "Creddle for this model.", image: "img/creddle.png" },
+			{ category: "Cradle", title: "Cradle", price: 700, description: "Cradle for this model.", image: "img/creddle.png" },
 			{ category: "Radiator", title: "Radiator", price: 1000, description: "Radiator for this model.", image: "img/radiator.png" },
 			{ category: "Front seats", title: "Car Seats (Front)", price: 500, description: "Price is per front seat.", image: "img/car seat (front).png" },
 			{ category: "Rear seats", title: "Car Seats (Rear)", price: 600, description: "Rear seat set for this model.", image: "img/car seats (rear).png" },
@@ -68,14 +68,34 @@
 		const currency = new Intl.NumberFormat("en-BW", { maximumFractionDigits: 0 });
 		const money = (amount) => `P${currency.format(amount)}`;
 		const partPrice = (part) => part.priceLabel || money(part.price);
-		const safeImage = (image, alt) => `<img src="${image}" alt="${alt}" loading="lazy" onerror="this.style.display='none'">`;
+		const safeImage = (image, alt) => `<img src="${image}" alt="${alt}" loading="lazy" decoding="async" onerror="this.closest('.part-image')?.classList.add('image-error'); this.remove()">`;
 		const catalogGroups = document.querySelector("#catalog-groups");
 		const searchInput = document.querySelector("#search-input");
 		const clearSearch = document.querySelector("#clear-search");
+		const categoryFilter = document.querySelector("#category-filter");
+		const sortSelect = document.querySelector("#sort-select");
 		const emptyState = document.querySelector("#empty-state");
 		const resultCount = document.querySelector("#results-count");
 		const dialog = document.querySelector("#part-dialog");
 		const contactDialog = document.querySelector("#contact-dialog");
+
+		function partCategory(part) {
+			const text = `${part.category} ${part.name}`.toLocaleLowerCase();
+			if (/fender|bonnet|bumper|boot|door|rear glass|window glass|panel/.test(text)) return "Body panels";
+			if (/headlamp/.test(text)) return "Lighting";
+			if (/engine|gearbox|shaft|axle|crank sensor|starter|alternator/.test(text)) return "Engine";
+			if (/tyre|rim/.test(text)) return "Wheels";
+			if (/seat|seat belt|radio bracket/.test(text)) return "Interior";
+			if (/abs|sensor|motor|switch|controller|radio/.test(text)) return "Electrical";
+			if (/radiator|coolant/.test(text)) return "Cooling";
+			if (/brake/.test(text)) return "Brakes";
+			if (/shaft|axle|gearbox|cradle/.test(text)) return "Drivetrain";
+			if (/suspension|shock/.test(text)) return "Suspension";
+			if (/mirror/.test(text)) return "Exterior";
+			return "Other";
+		}
+
+		PARTS.forEach((part) => { part.categoryGroup = partCategory(part); });
 
 		catalogGroups.innerHTML = VEHICLES.map((vehicle) => `
 			<section class="vehicle-section" id="${vehicle.id}" aria-labelledby="heading-${vehicle.id}">
@@ -95,12 +115,19 @@
 		function filterParts(query = "") {
 			const normalized = query.trim().toLocaleLowerCase();
 			const terms = normalized.split(/\s+/).filter(Boolean);
+			const category = categoryFilter.value;
+			const sort = sortSelect.value;
 			let visibleTotal = 0;
 			VEHICLES.forEach((vehicle) => {
-				const matches = PARTS.filter((part) => {
+				let matches = PARTS.filter((part) => {
 					const searchable = `${part.name} ${part.vehicle} ${part.category} ${part.description}`.toLocaleLowerCase();
-					return part.vehicle === vehicle.name && terms.every((term) => searchable.includes(term));
+					return part.vehicle === vehicle.name &&
+						terms.every((term) => searchable.includes(term)) &&
+						(!category || part.categoryGroup === category);
 				});
+				if (sort === "price-low") matches = [...matches].sort((a, b) => a.price - b.price);
+				if (sort === "price-high") matches = [...matches].sort((a, b) => b.price - a.price);
+				if (sort === "name") matches = [...matches].sort((a, b) => a.category.localeCompare(b.category));
 				const section = document.querySelector(`#${vehicle.id}`);
 				const grid = document.querySelector(`[data-model-grid="${vehicle.id}"]`);
 				section.hidden = matches.length === 0;
@@ -109,7 +136,7 @@
 				visibleTotal += matches.length;
 			});
 			resultCount.textContent = normalized ? `${visibleTotal} matching ${visibleTotal === 1 ? "part" : "parts"}` : `${PARTS.length} available parts for ${VEHICLES.length} ${VEHICLES.length === 1 ? "vehicle" : "vehicles"}`;
-			clearSearch.classList.toggle("is-visible", Boolean(normalized));
+			clearSearch.classList.toggle("is-visible", Boolean(normalized || category || sort !== "featured"));
 			emptyState.classList.toggle("is-visible", visibleTotal === 0);
 		}
 
@@ -120,18 +147,21 @@
 			document.querySelector("#business-hours").textContent = BUSINESS.hours;
 			document.querySelector("#business-phone").textContent = BUSINESS.phone;
 			document.querySelector("#dialog-business-phone").textContent = BUSINESS.phone;
-			document.querySelector("#dialog-business-whatsapp").textContent = BUSINESS.whatsapp || "Add your WhatsApp number";
+			document.querySelector("#dialog-business-whatsapp").textContent = BUSINESS.whatsapp;
 			document.querySelector("#year").textContent = new Date().getFullYear();
 			const digits = BUSINESS.whatsapp.replace(/\D/g, "");
 			const whatsappButton = document.querySelector("#whatsapp-button");
 			const dialogWhatsappButton = document.querySelector("#dialog-whatsapp-button");
+			const mobileWhatsapp = document.querySelector(".mobile-whatsapp");
 			if (digits.length >= 8) {
-				whatsappButton.href = `https://wa.me/${digits}`;
+				const generalMessage = "Hello M-World Auto Parts, I would like to enquire about a used car part.";
+				whatsappButton.href = `https://wa.me/${digits}?text=${encodeURIComponent(generalMessage)}`;
 				whatsappButton.target = "_blank";
 				whatsappButton.rel = "noopener noreferrer";
-				dialogWhatsappButton.href = `https://wa.me/${digits}`;
+				dialogWhatsappButton.href = `https://wa.me/${digits}?text=${encodeURIComponent(generalMessage)}`;
 				dialogWhatsappButton.target = "_blank";
 				dialogWhatsappButton.rel = "noopener noreferrer";
+				mobileWhatsapp.href = `https://wa.me/${digits}?text=${encodeURIComponent(generalMessage)}`;
 			}
 			const phoneDigits = BUSINESS.phone.replace(/\D/g, "");
 			const phoneButton = document.querySelector("#phone-button");
@@ -152,6 +182,10 @@
 			document.querySelector("#dialog-description").textContent = part.description;
 			document.querySelector("#dialog-vehicle").textContent = `Vehicle: ${part.vehicle}`;
 			document.querySelector("#dialog-price").textContent = partPrice(part);
+			const whatsappDigits = BUSINESS.whatsapp.replace(/\D/g, "");
+			const partMessage = `Hello M-World Auto Parts, I am interested in the ${part.name}. Is it available?`;
+			document.querySelector("#dialog-whatsapp-button").href =
+				`https://wa.me/${whatsappDigits}?text=${encodeURIComponent(partMessage)}`;
 			document.querySelector("#dialog-contact").onclick = (event) => {
 				event.preventDefault();
 				dialog.close();
@@ -166,12 +200,20 @@
 			document.querySelector("#catalog").scrollIntoView({ behavior: "smooth" });
 		});
 		searchInput.addEventListener("input", () => filterParts(searchInput.value));
-		clearSearch.addEventListener("click", () => { searchInput.value = ""; filterParts(); searchInput.focus(); });
+		categoryFilter.addEventListener("change", () => filterParts(searchInput.value));
+		sortSelect.addEventListener("change", () => filterParts(searchInput.value));
+		clearSearch.addEventListener("click", () => {
+			searchInput.value = "";
+			categoryFilter.value = "";
+			sortSelect.value = "featured";
+			filterParts();
+			searchInput.focus();
+		});
 		catalogGroups.addEventListener("click", (event) => {
 			const button = event.target.closest("[data-view-part]");
 			if (button) openPart(button.dataset.viewPart);
 		});
-		document.querySelector(".modal-close").addEventListener("click", () => dialog.close());
+		dialog.querySelector(".modal-close").addEventListener("click", () => dialog.close());
 		dialog.addEventListener("click", (event) => { if (event.target === dialog) dialog.close(); });
 		document.querySelectorAll("#nav-contact, #nav-contact-link").forEach((button) => button.addEventListener("click", () => contactDialog.showModal()));
 		contactDialog.querySelector(".modal-close").addEventListener("click", () => contactDialog.close());
@@ -180,13 +222,10 @@
 		document.querySelector("#nav-location").addEventListener("click", () => locationDialog.showModal());
 		locationDialog.querySelector(".modal-close").addEventListener("click", () => locationDialog.close());
 		locationDialog.addEventListener("click", (event) => { if (event.target === locationDialog) locationDialog.close(); });
-		document.querySelectorAll("#whatsapp-button, #phone-button, #dialog-whatsapp-button, #dialog-phone-button").forEach((button) => button.addEventListener("click", (event) => {
-			const configured = button.id.includes("whatsapp") ? BUSINESS.whatsapp.replace(/\D/g, "").length >= 8 : BUSINESS.phone.replace(/\D/g, "").length >= 8;
-			if (!configured) {
-				event.preventDefault();
-				alert("Add your real phone and WhatsApp numbers in the BUSINESS settings at the top of script.js before publishing.");
-			}
-		}));
-
 		setBusinessDetails();
 		filterParts();
+		const heroVideo = document.querySelector(".hero-video");
+		if (heroVideo && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+			heroVideo.pause();
+			heroVideo.removeAttribute("autoplay");
+		}

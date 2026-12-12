@@ -5,7 +5,12 @@
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<meta name="theme-color" content="#35b7ed">
 	<meta name="description" content="Browse quality used Mazda Demio parts in Botswana. Find a part and contact us to purchase.">
+	<meta property="og:title" content="M-World Auto Parts | Botswana">
+	<meta property="og:description" content="Quality used Mazda Demio parts at affordable prices in Mogoditshane, Botswana.">
+	<meta property="og:type" content="website">
+	<meta property="og:image" content="logo.jpeg">
 	<title>M-World Auto Parts | Botswana</title>
+	<link rel="icon" href="logo.jpeg">
 	<link rel="preconnect" href="https://fonts.googleapis.com">
 	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 	<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -15,7 +20,7 @@
 	<header class="topbar">
 		<nav class="nav wrap" aria-label="Main navigation">
 			<a class="brand" href="#home" aria-label="M-World Auto Parts home">
-				<span class="brand-mark" aria-hidden="true"><img src="logo.jpeg" alt="M-World Auto Parts logo"></img></span>
+				<span class="brand-mark" aria-hidden="true"><img src="logo.jpeg" alt=""></span>
 				<span class="brand-name"><strong>M-World</strong><small>Auto parts · Botswana</small></span>
 			</a>
 			<div class="nav-links">
@@ -47,8 +52,11 @@
 					</div>
 				</div>
 				<figure class="hero-photo">
-					<img src="img/albertoadan-steering-wheel-2987522_1920.jpg" alt="Car steering wheel" fetchpriority="high">
-					
+					<video class="hero-video" autoplay muted loop playsinline poster="img/albertoadan-steering-wheel-2987522_1920.jpg" aria-label="M-World Auto Parts used car parts">
+						<source src="hero-video.mp4" type="video/mp4">
+						<img src="img/albertoadan-steering-wheel-2987522_1920.jpg" alt="Car steering wheel">
+					</video>
+					<span class="hero-video-label">Quality parts, ready now</span>
 				</figure>
 			</div>
 		</section>
@@ -61,7 +69,32 @@
 				</div>
 				<div class="catalog-toolbar">
 					<p class="filter-hint" id="results-count" aria-live="polite"></p>
-					<button class="clear-search" id="clear-search" type="button">Clear search <span aria-hidden="true">×</span></button>
+					<div class="catalog-controls">
+						<label for="category-filter">Category</label>
+						<select id="category-filter">
+							<option value="">All categories</option>
+							<option value="Body panels">Body panels</option>
+							<option value="Lighting">Lighting</option>
+							<option value="Engine">Engine</option>
+							<option value="Wheels">Wheels</option>
+							<option value="Interior">Interior</option>
+							<option value="Electrical">Electrical</option>
+							<option value="Cooling">Cooling</option>
+							<option value="Brakes">Brakes</option>
+							<option value="Drivetrain">Drivetrain</option>
+							<option value="Suspension">Suspension</option>
+							<option value="Exterior">Exterior</option>
+							<option value="Other">Other</option>
+						</select>
+						<label for="sort-select">Sort</label>
+						<select id="sort-select">
+							<option value="featured">Featured</option>
+							<option value="price-low">Price: low to high</option>
+							<option value="price-high">Price: high to low</option>
+							<option value="name">Name: A-Z</option>
+						</select>
+						<button class="clear-search" id="clear-search" type="button">Clear search <span aria-hidden="true">×</span></button>
+					</div>
 				</div>
 				<div id="catalog-groups"></div>
 				<p class="empty-state" id="empty-state">No matching parts. Try another name or vehicle model, or contact us to ask.</p>
@@ -81,15 +114,16 @@
 				</div>
 				<div class="contact-details" id="location">
 					<div><span class="detail-label">Business</span><span class="detail-value" id="business-name"></span></div>
-					<div><span class="detail-label">Location</span><span class="detail-value" id="business-address"></span><span class="detail-note">Add your exact plot or street address in the settings.</span></div>
+					<div><span class="detail-label">Location</span><span class="detail-value" id="business-address"></span></div>
 					<div><span class="detail-label">Opening hours</span><span class="detail-value" id="business-hours"></span></div>
-					<div><span class="detail-label">Phone &amp; WhatsApp</span><span class="detail-value" id="business-phone"></span><span class="detail-note">Add your number in the settings to enable calling and WhatsApp.</span></div>
+					<div><span class="detail-label">Phone &amp; WhatsApp</span><span class="detail-value" id="business-phone"></span></div>
 				</div>
 			</div>
 		</section>
 	</main>
 
 	<footer><div class="footer-inner wrap"><span>© <span id="year"></span> M-World Auto Parts · Botswana</span><a href="#home">Back to top ↑</a></div></footer>
+	<a class="mobile-whatsapp" href="https://wa.me/26774429920" target="_blank" rel="noopener noreferrer" aria-label="Chat with M-World Auto Parts on WhatsApp">WhatsApp</a>
 
 	<dialog id="part-dialog" aria-labelledby="dialog-title">
 		<div class="modal-layout">
@@ -115,7 +149,7 @@
 			<p class="contact-dialog-phone"><span>WhatsApp</span><strong id="dialog-business-whatsapp"></strong></p>
 			<div class="contact-dialog-actions">
 				<a class="button" id="dialog-whatsapp-button" href="https://wa.me/26774429920" target="_blank" rel="noopener noreferrer">Chat on WhatsApp <span aria-hidden="true">↗</span></a>
-				<a class="button button--outline" id="dialog-phone-button" href="+2674429920">Call us</a>
+				<a class="button button--outline" id="dialog-phone-button" href="tel:+26774429920">Call us</a>
 			</div>
 		</div>
 	</dialog>
