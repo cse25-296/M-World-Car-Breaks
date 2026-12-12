@@ -4,6 +4,8 @@
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<meta name="theme-color" content="#35b7ed">
+	<meta name="apple-mobile-web-app-capable" content="yes">
+	<meta name="apple-mobile-web-app-title" content="M-World">
 	<meta name="description" content="Browse quality used Mazda Demio parts in Botswana. Find a part and contact us to purchase.">
 	<meta property="og:title" content="M-World Auto Parts | Botswana">
 	<meta property="og:description" content="Quality used Mazda Demio parts at affordable prices in Mogoditshane, Botswana.">
@@ -11,6 +13,8 @@
 	<meta property="og:image" content="logo.jpeg">
 	<title>M-World Auto Parts | Botswana</title>
 	<link rel="icon" href="logo.jpeg">
+	<link rel="apple-touch-icon" href="icons/icon-180.png">
+	<link rel="manifest" href="manifest.webmanifest">
 	<link rel="preconnect" href="https://fonts.googleapis.com">
 	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 	<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -112,6 +116,7 @@
 					<div class="contact-actions">
 						<a class="button" id="whatsapp-button" href="https://wa.me/26774429920" target="_blank" rel="noopener noreferrer">Chat on WhatsApp</a>
 						<a class="button button--outline" id="phone-button" href="#contact">Call us</a>
+						<button class="button button--outline" id="install-app" type="button">Add to Home Screen</button>
 					</div>
 				</div>
 				<div class="contact-details" id="location">
@@ -162,6 +167,14 @@
 			<span class="eyebrow">M-World Auto Parts</span>
 			<h2 class="display" id="location-dialog-title">Find Us</h2>
 			<p class="location-dialog-address" id="location-dialog-address"></p>
+		</div>
+	</dialog>
+	<dialog class="contact-dialog" id="install-dialog" aria-labelledby="install-dialog-title">
+		<div class="contact-dialog-inner">
+			<button class="modal-close" type="button" aria-label="Close install instructions"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+			<span class="eyebrow">M-World Auto Parts</span>
+			<h2 class="display" id="install-dialog-title">Add to Home Screen</h2>
+			<p id="install-instructions"></p>
 		</div>
 	</dialog>
 	<script src="script.js" defer></script>

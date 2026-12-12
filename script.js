@@ -224,6 +224,46 @@
 		document.querySelector("#nav-location").addEventListener("click", () => locationDialog.showModal());
 		locationDialog.querySelector(".modal-close").addEventListener("click", () => locationDialog.close());
 		locationDialog.addEventListener("click", (event) => { if (event.target === locationDialog) locationDialog.close(); });
+		const installButton = document.querySelector("#install-app");
+		const installDialog = document.querySelector("#install-dialog");
+		const installInstructions = document.querySelector("#install-instructions");
+		let deferredInstallPrompt = null;
+		const isInstalled = () =>
+			window.matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
+		installButton.hidden = isInstalled();
+
+		window.addEventListener("beforeinstallprompt", (event) => {
+			event.preventDefault();
+			deferredInstallPrompt = event;
+			installButton.hidden = false;
+		});
+		window.addEventListener("appinstalled", () => {
+			deferredInstallPrompt = null;
+			installButton.hidden = true;
+		});
+		installButton.addEventListener("click", async () => {
+			if (deferredInstallPrompt) {
+				const prompt = deferredInstallPrompt;
+				deferredInstallPrompt = null;
+				await prompt.prompt();
+				const choice = await prompt.userChoice;
+				if (choice.outcome === "accepted") {
+					installButton.hidden = true;
+					return;
+				}
+			}
+			const userAgent = navigator.userAgent;
+			if (/iphone|ipad|ipod/i.test(userAgent)) {
+				installInstructions.textContent = "In Safari, tap the Share button, then choose Add to Home Screen.";
+			} else if (/android/i.test(userAgent)) {
+				installInstructions.textContent = "Open your browser menu, then choose Install app or Add to Home screen.";
+			} else {
+				installInstructions.textContent = "Use your browser's Install app option in the address bar or browser menu.";
+			}
+			installDialog.showModal();
+		});
+		installDialog.querySelector(".modal-close").addEventListener("click", () => installDialog.close());
+		installDialog.addEventListener("click", (event) => { if (event.target === installDialog) installDialog.close(); });
 		setBusinessDetails();
 		filterParts();
 		const heroVideo = document.querySelector(".hero-video");

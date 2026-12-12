@@ -26,6 +26,7 @@
 		.eyebrow::before { width: 17px; height: 2px; background: var(--orange); content: ""; }
 		.display { margin: 0; font-family: var(--font-display); font-weight: 700; letter-spacing: 0; line-height: .98; text-transform: uppercase; }
 		.button { min-height: 48px; display: inline-flex; align-items: center; justify-content: center; gap: 10px; border: 1px solid transparent; border-radius: 3px; padding: 0 19px; background: var(--accent); color: var(--ink); font-weight: 700; cursor: pointer; transition: background .18s ease, transform .18s ease; }
+		.button[hidden] { display: none; }
 		.button:hover { background: #43b9e8; transform: translateY(-1px); }
 		.button--dark { background: var(--ink); color: var(--white); }
 		.button--dark:hover { background: #1c5878; }
@@ -153,6 +154,7 @@
 		.contact-dialog { width: min(420px, calc(100% - 30px)); }
 		.contact-dialog-inner { position: relative; padding: 34px; }
 		.contact-dialog-inner h2 { margin: 13px 0 24px; font-size: 38px; }
+		.contact-dialog-inner > p { color: var(--muted); font-size: 13px; }
 		.contact-dialog-phone { display: flex; flex-direction: column; gap: 2px; margin: 0 0 15px; }
 		.contact-dialog-phone span { color: var(--muted); font-size: 11px; font-weight: 600; text-transform: uppercase; }
 		.contact-dialog-phone strong { font-size: 15px; }
