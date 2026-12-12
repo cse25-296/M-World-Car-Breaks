@@ -32,8 +32,6 @@
 		.button--outline { border-color: var(--line); background: transparent; }
 		.button--outline:hover { background: var(--white); }
 		.button svg { width: 17px; height: 17px; flex: 0 0 auto; }
-		.button .icon-arrow, .footer-inner .icon-arrow { width: 15px; height: 15px; flex: 0 0 auto; }
-		.footer-inner .icon-arrow { display: inline-block; vertical-align: middle; }
 
 		.topbar { position: sticky; z-index: 5; top: 0; border-bottom: 1px solid rgba(216,234,243,.9); background: rgba(255,255,255,.96); backdrop-filter: blur(12px); }
 		.nav { min-height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 28px; }
