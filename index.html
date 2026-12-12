@@ -29,7 +29,7 @@
 				<button id="nav-location" type="button">Location</button>
 				<button id="nav-contact-link" type="button">Contact</button>
 			</div>
-			<button class="button button--dark nav-contact" id="nav-contact" type="button">Get in touch <span aria-hidden="true">↗</span></button>
+			<button class="button button--dark nav-contact" id="nav-contact" type="button">Get in touch <svg class="icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></button>
 		</nav>
 	</header>
 
@@ -70,8 +70,9 @@
 				<div class="catalog-toolbar">
 					<p class="filter-hint" id="results-count" aria-live="polite"></p>
 					<div class="catalog-controls">
-						<label for="category-filter">Category</label>
-						<select id="category-filter">
+						<div class="filter-control">
+							<label for="category-filter">Category</label>
+							<select id="category-filter" aria-label="Filter by category">
 							<option value="">All categories</option>
 							<option value="Body panels">Body panels</option>
 							<option value="Lighting">Lighting</option>
@@ -82,17 +83,18 @@
 							<option value="Cooling">Cooling</option>
 							<option value="Brakes">Brakes</option>
 							<option value="Drivetrain">Drivetrain</option>
-							<option value="Suspension">Suspension</option>
 							<option value="Exterior">Exterior</option>
-							<option value="Other">Other</option>
-						</select>
-						<label for="sort-select">Sort</label>
-						<select id="sort-select">
+							</select>
+						</div>
+						<div class="filter-control">
+							<label for="sort-select">Sort by</label>
+							<select id="sort-select" aria-label="Sort parts">
 							<option value="featured">Featured</option>
 							<option value="price-low">Price: low to high</option>
 							<option value="price-high">Price: high to low</option>
 							<option value="name">Name: A-Z</option>
-						</select>
+							</select>
+						</div>
 						<button class="clear-search" id="clear-search" type="button">Clear search <span aria-hidden="true">×</span></button>
 					</div>
 				</div>
@@ -108,7 +110,7 @@
 					<h2 class="display">Let's find it for you.</h2>
 					<p>Contact us with the part name and your vehicle model. We’ll help you with the next step.</p>
 					<div class="contact-actions">
-						<a class="button" id="whatsapp-button" href="https://wa.me/26774429920" target="_blank" rel="noopener noreferrer">Chat on WhatsApp <span aria-hidden="true">↗</span></a>
+						<a class="button" id="whatsapp-button" href="https://wa.me/26774429920" target="_blank" rel="noopener noreferrer">Chat on WhatsApp <svg class="icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
 						<a class="button button--outline" id="phone-button" href="#contact">Call us</a>
 					</div>
 				</div>
@@ -122,7 +124,7 @@
 		</section>
 	</main>
 
-	<footer><div class="footer-inner wrap"><span>© <span id="year"></span> M-World Auto Parts · Botswana</span><a href="#home">Back to top ↑</a></div></footer>
+	<footer><div class="footer-inner wrap"><span>© <span id="year"></span> M-World Auto Parts · Botswana</span><a href="#home">Back to top <svg class="icon-arrow icon-arrow--up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5m-7 7 7-7 7 7"/></svg></a></div></footer>
 	<a class="mobile-whatsapp" href="https://wa.me/26774429920" target="_blank" rel="noopener noreferrer" aria-label="Chat with M-World Auto Parts on WhatsApp">WhatsApp</a>
 
 	<dialog id="part-dialog" aria-labelledby="dialog-title">
@@ -135,7 +137,7 @@
 				<p id="dialog-description"></p>
 				<p class="modal-vehicle" id="dialog-vehicle"></p>
 				<div class="modal-price" id="dialog-price"></div>
-				<a class="button" id="dialog-contact" href="#contact">Contact us about this part <span aria-hidden="true">↗</span></a>
+				<a class="button" id="dialog-contact" href="#contact">Contact us about this part <svg class="icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
 			</div>
 		</div>
 	</dialog>
@@ -148,7 +150,7 @@
 			<p class="contact-dialog-phone"><span>Phone</span><strong id="dialog-business-phone"></strong></p>
 			<p class="contact-dialog-phone"><span>WhatsApp</span><strong id="dialog-business-whatsapp"></strong></p>
 			<div class="contact-dialog-actions">
-				<a class="button" id="dialog-whatsapp-button" href="https://wa.me/26774429920" target="_blank" rel="noopener noreferrer">Chat on WhatsApp <span aria-hidden="true">↗</span></a>
+				<a class="button" id="dialog-whatsapp-button" href="https://wa.me/26774429920" target="_blank" rel="noopener noreferrer">Chat on WhatsApp <svg class="icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
 				<a class="button button--outline" id="dialog-phone-button" href="tel:+26774429920">Call us</a>
 			</div>
 		</div>

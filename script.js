@@ -83,14 +83,13 @@
 			const text = `${part.category} ${part.name}`.toLocaleLowerCase();
 			if (/fender|bonnet|bumper|boot|door|rear glass|window glass|panel/.test(text)) return "Body panels";
 			if (/headlamp/.test(text)) return "Lighting";
-			if (/engine|gearbox|shaft|axle|crank sensor|starter|alternator/.test(text)) return "Engine";
+			if (/gearbox|shaft|axle|cradle/.test(text)) return "Drivetrain";
+			if (/engine|crank sensor|starter|alternator|ac compressor/.test(text)) return "Engine";
 			if (/tyre|rim/.test(text)) return "Wheels";
 			if (/seat|seat belt|radio bracket/.test(text)) return "Interior";
 			if (/abs|sensor|motor|switch|controller|radio/.test(text)) return "Electrical";
 			if (/radiator|coolant/.test(text)) return "Cooling";
 			if (/brake/.test(text)) return "Brakes";
-			if (/shaft|axle|gearbox|cradle/.test(text)) return "Drivetrain";
-			if (/suspension|shock/.test(text)) return "Suspension";
 			if (/mirror/.test(text)) return "Exterior";
 			return "Other";
 		}
@@ -135,7 +134,10 @@
 				document.querySelector(`[data-model-count="${vehicle.id}"]`).textContent = `${matches.length} ${matches.length === 1 ? "part" : "parts"}`;
 				visibleTotal += matches.length;
 			});
-			resultCount.textContent = normalized ? `${visibleTotal} matching ${visibleTotal === 1 ? "part" : "parts"}` : `${PARTS.length} available parts for ${VEHICLES.length} ${VEHICLES.length === 1 ? "vehicle" : "vehicles"}`;
+			const hasFilters = normalized || category || sort !== "featured";
+			resultCount.textContent = hasFilters
+				? `${visibleTotal} matching ${visibleTotal === 1 ? "part" : "parts"}`
+				: `${PARTS.length} available parts for ${VEHICLES.length} ${VEHICLES.length === 1 ? "vehicle" : "vehicles"}`;
 			clearSearch.classList.toggle("is-visible", Boolean(normalized || category || sort !== "featured"));
 			emptyState.classList.toggle("is-visible", visibleTotal === 0);
 		}
